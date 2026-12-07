@@ -18,9 +18,9 @@ import api
 from bootstrap import HERE, open_db
 
 logging.basicConfig(level=logging.INFO)
-BOT_TOKEN = os.environ.get("BOT_TOKEN", "9284064820:AAGfSFhFfhdmTVVdDEr6zvHujU4vQqyvXlA").strip()
-WEBAPP_URL = "https://injuries-kerry-accepts-sold.trycloudflare.com".rstrip("/")
-ADMIN_IDS = {485348660}
+BOT_TOKEN = os.environ["BOT_TOKEN"]
+WEBAPP_URL = os.environ["WEBAPP_URL"].rstrip("/")
+ADMIN_IDS = {int(x) for x in os.getenv("ADMIN_IDS", "").replace(" ", "").split(",") if x}
 PORT = int(os.getenv("PORT", "8080"))
 
 app_ctx = api.App(open_db(os.getenv("DB_PATH", "school.db")), BOT_TOKEN, ADMIN_IDS)

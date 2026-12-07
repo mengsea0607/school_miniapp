@@ -1,0 +1,10 @@
+
+tunnel: b17b9a04-673f-48f7-9283-1f05f687eecd
+
+credentials-file: C:\Users\MSI CROSSHAIR 16\.cloudflared\b17b9a04-673f-48f7-9283-1f05f687eecd.json
+
+ingress:
+  - hostname: api.kchsattendance.com
+    service: http://localhost:8000
+
+  - service: http_status:404
